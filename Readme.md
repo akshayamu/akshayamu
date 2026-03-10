@@ -1,54 +1,65 @@
-## How I Build ML Systems
+My construction of machine learning systems.
 
-I build machine learning systems under the assumption that silent failure is more dangerous than visible failure.
+I build machine learning systems on the assumption that silent failures are more dangerous than overt failures.
 
-Rather than optimizing models in isolation, I focus on evaluation, monitoring, and decision impact — the parts of ML systems that determine whether they remain reliable over time.
+To replace the isolated model optimization, I focus more on evaluation, monitoring and the resulting effect on decision-making, the aspects of machine learning systems that determine whether they will be reliable through time.
 
----
+Learnings based on real-life application.
 
-## What I’ve Learned by Building
+Retrieval Augmented Generation (RAG) Systems.
 
-### Retrieval-Augmented Generation (RAG) Systems
-- Retrieval quality degrades silently as data grows unless measured explicitly
-- Strong generation can mask weak retrieval, making manual inspection unreliable
-- Hallucinations require grounding checks, not better prompts
-- Latency tail behavior (p95) matters more than average latency
+Unless explicitly measured, the quality of retrieval decays in insidious proportion to the size of data.
 
-### Volatility Forecasting & Decision Systems
-- Low prediction error does not guarantee acceptable risk
-- Forecasts must be evaluated through downstream decisions, not loss functions
-- Regime shifts are inevitable and must be monitored, not assumed away
+Strong generation is capable of masking flaws in retrieval making manual inspection an inaccurate diagnostician.
 
-### Synthetic Financial Data
-- Synthetic data is only useful if it preserves decision-relevant structure
-- Visual plausibility is meaningless without statistical and downstream validation
+Grounding verifications are required as opposed to better prompts to deal with hallucinations.
 
----
+The significance of the behaviour of latency tails (p95) is higher than the average latency measures.
 
-## How I Evaluate Systems
+Volatility Forecasting Systems and Decisions.
 
-- Retrieval: Recall@K, MRR  
-- Generation: Groundedness checks  
-- Decisions: Drawdown, exposure, stability  
-- Monitoring: Baseline snapshots and drift detection  
-- Performance: p50 / p95 latency analysis  
+The low prediction error is not a guarantee of tolerable levels of risks.
 
----
+The appraisal of forecasts needs to be based on the downstream decision outcomes, but not only on the loss functions.
 
-## What I Can Be Trusted With
+The changes of regimes are unavoidable and should not be assumed to be absent but tracked on a regular basis.
 
-- ML systems where incorrect confidence has real cost  
-- Surfacing failure modes before they become incidents  
-- Translating model outputs into decisions under uncertainty  
-- Building evaluation and monitoring into the system, not bolting it on later  
+Synthetic Financial Data
 
----
+Synthetic data only achieves utility when it does not lose structures that are relevant to decision-making.
 
-## Selected Work
+Without statistical and downstream validation visual plausibility loses its meaning.
 
-- **Production-Style Financial RAG System**  
-  Evaluation, monitoring, latency tradeoffs  
-- **Volatility Forecasting → Decision System (BTC)**  
-  Forecasting, risk-aware decisions, drift monitoring  
+Evaluation Methodology
 
-(Details and code in pinned repositories.)
+Recalling measures Recall at K and Mean Reciprocal Rank (MRR).
+
+Generation testing: Grounding checks.
+
+Decision level measures: Drawdown analysis, exposure analysis and stability analysis.
+
+Monitoring procedures: Drift detection along with baseline snapshots.
+
+Performance analysis: 50th percentile and 95 th percentile latency analysis.
+
+Areas of Expertise
+
+Machine learning systems whose false positive cost is not zero in real-life.
+
+Determining failure modes before it manifests itself in the form of incidents.
+
+Turning model outputs into operational decisions in uncertain situations.
+
+Embedding evaluation and monitoring functionality into the system architecture, as opposed to adding them afterwards.
+
+Selected Contributions
+
+Production-Style Financial Retrieval-augmented Generation System.
+
+Extensive appraisal, surveillance and latency trade-off.
+
+Bitcoin (BTC) Volatility Forecasting Decision System.
+
+Prediction, risk-sensitive decision-making as well as drift analysis.
+
+An explanation of these commands and the code is present in the pinned repositories.
